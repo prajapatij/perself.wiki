@@ -37,8 +37,14 @@ We need to have context applied to the expression evaluation for supplying confi
 For example, abc + 1 == 2 evaluates to true where abc is a key inside map ('abc' -> 1)  
 Simple design would be   
 ```scala
-<Context[Config, Data]> // a Context trait with configuration and data
-<MyParser with Context> // now Context methods to access config and data are available for parser
-<ConcreteParser extends MyParser> // generate concrete parser with concrete configuration and data 
+Context[Config, Data] // a Context trait with configuration and data
+MyParser with Context // now, Context methods to access config and data are available for parser
+ConcreteParser extends MyParser // generate concrete parser with concrete configuration and data 
 ```
 
+See tests inside test/scala/perself/expeval  
+ArithParseContextTest <- for arithmetic expression parsing eg. a + b * 100 * (c/10)
+LogCondParserContextTest  <- for logical conditional expression parsing eg. (a>b) && (c==1)
+LogCondParserArithContextTest <- for logical conditional arithmatic expressing parsing eg. ((a+b)>(10*a)) && (a=='a')
+
+ 
