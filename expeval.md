@@ -31,8 +31,15 @@ Access result of parsing using cases
  case Error(errmsg, _) => print (errmsg)
 }
 ```
+###### Building smaller parsers 
+Individual expression types have their respective context free grammar  
+arithmetic expression eg. a + b  
+logical expression eg. a && b  
+conditional expression eg. a = b  
 
-### Giving context to
+
+
+### Giving a context to
 We need to have context applied to the expression evaluation for supplying configuration and data to the program.
 For example, abc + 1 == 2 evaluates to true where abc is a key inside map ('abc' -> 1)  
 Simple design would be   
