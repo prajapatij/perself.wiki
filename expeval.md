@@ -12,7 +12,7 @@ class MyParser extends JavaTokenParser { //take implemented parsers and combinat
   ```
 List of symbols with meaning (They are methods from Parser classes)  
 ```scala
-~ // eg. x~"is", x~rep("is", "isNot")
+~ // eg. x~"is", x~rep("is", "isNot"), combine and match expression ie. x found with is or isNot
 ~> // eg. "is"~>x, drops "is"(left side) and gives x
 <~ // eg. x<~"not", reverse of above
 | // eg. x | y, x or y
