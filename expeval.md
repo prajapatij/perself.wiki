@@ -38,7 +38,7 @@ For example, abc + 1 == 2 evaluates to true where abc is a key inside map ('abc'
 Simple design would be   
 ```scala
 <Context[Config, Data]> // a Context trait with configuration and data
-<Parser with Context> // now Context methods to access config and data are available for parser
-<ConcreteParser extends Parser> // generate concrete parser with concrete configuration and data 
+<MyParser with Context> // now Context methods to access config and data are available for parser
+<ConcreteParser extends MyParser> // generate concrete parser with concrete configuration and data 
 ```
 
