@@ -17,4 +17,17 @@ List of symbols with meaning (They are methods from Parser classes)
 <~ // eg. x<~"not", reverse of above
 | // eg. x | y, x or y
 ^^ { } // eg. isYes ^^ { case x => print(x) }, execute and output using function {} after parsing 'isYes'
+```  
+Parse your string by calling parse method
+```scala
+val parser = new MyParser
+parser.parseAll(parser.isYes, "is")
+```
+Access result of parsing using cases
+```scala
+...parseAll(...) match {
+ case Success(result, _) => print (result) // do something with parsing result
+ case Failure(errmsg, _) => print (errmsg) // do something with error
+ case Error(errmsg, _) => print (errmsg)
+}
 ```
