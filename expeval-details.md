@@ -1,2 +1,0 @@
-About scala-parser-combinator
-
