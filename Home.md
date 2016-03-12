@@ -1,5 +1,3 @@
-Welcome to the perself wiki!
+Perself repository code snippet details -
 
-### perself->expeval
-***
- = Expression evaluation (aka expeval) - Simple parsers and evaluators for arithmatic, logical, conditional, mixed and context enabled
+### expeval = Expression evaluation (aka expeval) - Simple parsers and evaluators for arithmatic, logical, conditional, mixed and context enabled
