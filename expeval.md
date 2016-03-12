@@ -1,4 +1,4 @@
-Using scala-parser-combinator
+### Using scala-parser-combinator
 
 Define your parser by extending JavaTokenParser or similar and supply the parsing literals -  
 ```scala
@@ -10,4 +10,11 @@ class MyParser extends JavaTokenParser { //take implemented parsers and combinat
        }  
       ...
   ```
-
+List of symbols with meaning (They are methods from Parser classes)  
+```scala
+~ // eg. x~"is", x~rep("is", "isNot")
+~> // eg. "is"~>x, drops "is"(left side) and gives x
+<~ // eg. x<~"not", reverse of above
+| // eg. x | y, x or y
+^^ { } // eg. isYes ^^ { case x => print(x) }, execute and output using function {} after parsing 'isYes'
+```
