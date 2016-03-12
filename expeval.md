@@ -33,3 +33,6 @@ Access result of parsing using cases
 ```
 
 ### Giving context to
+We need to have context applied to the expression evaluation for supplying configuration and data to the program.
+For example, abc + 1 == 2 where abc is a key inside map ('abc' -> 1)
+
