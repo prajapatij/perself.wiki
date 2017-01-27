@@ -81,3 +81,12 @@ Select t1.c1, t2.c2 from (select c1, c3 from t1) t1, (select c2, c3 from t2) t2 
 Optimized query –  
 Select t1.c1, t2.c2 from (select c1, c3 from t1) t1 inner join (select c2, c3 from t2) t2 on t1.c3 = t2.c3  
 
+#### 3) Efficient execution engine  
+Hive has support for performing query execution on several different engines.   
+The selection of choice in order of preference should be –  
+a)	Spark 	b)  Tez 		c)  Mapreduce  
+This can be configured per session by setting ‘hive.execution.engine’ property into hive session.  
+This can be configured for all the sessions by setting ‘hive.execution.engine’ property into hive-site.xml.  
+
+Ref: - https://cwiki.apache.org/confluence/display/Hive/Hive+on+Tez  
+
