@@ -1,4 +1,4 @@
-## ### Aspects of tuning
+##  Aspects of tuning
  There are multiple aspects of the distributed systems (for storage and processing) which could be optimized or tuned individually or as a series of configuration changes which will help gain the desired performance and stability for datasets.
 Here are the major aspects to be looked upon while working with distributed systems.
 ### Storage 
