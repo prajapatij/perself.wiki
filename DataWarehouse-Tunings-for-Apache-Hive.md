@@ -10,14 +10,14 @@ d)	Compression of data
 e)	Skewed data storage. This means individual node(s) on the cluster has more data than the other at all the time.  
 
 ### Processing
-Process optimization or processing load includes
+Process optimization or processing load includes  
 a)	Utilization of memory   
 b)	Utilization of CPU cores  
 c)	Skewed processes. This means individual worker (processing) node receives more query load.  
 d)	Parallelization    
 
 ### Network usage
-Network utilization optimization for a distributed processing includes
+Network utilization optimization for a distributed processing includes  
 a)	Co-locating data by storage  
 b)	Co-locating process by data  
 c)	Reducing number of network I/O  
