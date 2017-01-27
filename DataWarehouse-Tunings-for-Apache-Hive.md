@@ -119,6 +119,13 @@ Ref: - https://cwiki.apache.org/confluence/display/Hive/Cost-based+optimization+
 http://hortonworks.com/blog/hive-0-14-cost-based-optimizer-cbo-technical-overview/  
 https://cwiki.apache.org/confluence/display/Hive/MapJoinOptimization  
 
+#### 6) Table storage format  
+Hive can store its tables into several different file formats. Followings are the formats to be used in order of preference.   
+a)	ORC b) RC c) sequence d) Text  
+Hive configuration property –  
+  hive.default.fileformat  
+Use create table ddl syntax for specifying table specific storage format.  
+Ref: - https://cwiki.apache.org/confluence/display/Hive/LanguageManual+ORC  
+http://hortonworks.com/blog/orcfile-in-hdp-2-better-compression-better-performance/  
 
-
-
+Also, there is a scope of improvement when the data is stored for intermediate processing. It would be better to use efficient serialization mechanism (eg. Avro) for such temporary storage.  
