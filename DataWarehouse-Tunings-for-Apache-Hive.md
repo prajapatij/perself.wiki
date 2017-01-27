@@ -26,8 +26,8 @@ d)	Compression during network transfer
 ## Tuning Techniques
 In general, we should try to reduce number of stages, utilize more of the memory and reduce the size of the data at processing to retrieve the required result. 
 Followings are some of the techniques described in context of Hive.  
-###### 1) Query re-write  
-a.	Using windowing functions over JOIN  
+#### 1) Query re-write  
+##### a.	Using windowing functions over JOIN  
 Eg. 
 Table DDL –  
 CREATE TABLE clicks (timestamp date, sessionID string, url string, source_ip string)   
