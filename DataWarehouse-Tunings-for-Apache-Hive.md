@@ -88,5 +88,14 @@ a)	Spark 	b)  Tez 		c)  Mapreduce
 This can be configured per session by setting ‘hive.execution.engine’ property into hive session.  
 This can be configured for all the sessions by setting ‘hive.execution.engine’ property into hive-site.xml.  
 
-Ref: - https://cwiki.apache.org/confluence/display/Hive/Hive+on+Tez  
+Ref: - https://cwiki.apache.org/confluence/display/Hive/Hive+on+Tez   
+
+#### 4) Vectorized execution  
+A standard query execution system processes one row at a time. While vectorized query execution streamlines operations by processing a block of 1024 rows at a time. Within the block, each column is stored as a vector (an array of a primitive data type).  
+Hive configuration parameter to enable vectorized exection is ‘hive.vectorized.execution.enabled’.  
+
+Go through the link in reference for in-depth usage.  
+Ref: - https://cwiki.apache.org/confluence/display/Hive/Vectorized+Query+Execution  
+
+
 
