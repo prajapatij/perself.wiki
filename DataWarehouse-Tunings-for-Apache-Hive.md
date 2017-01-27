@@ -41,22 +41,22 @@ on  clicks.sessionID = latest.sessionID and clicks.timestamp = latest.max_ts;
 Optimized query to find latest url for each sessionID –  
 SELECT * FROM (SELECT *, RANK() over (partition by sessionID, order by timestamp desc) as rank FROM clicks) ranked_clicks WHERE ranked_clicks.rank=1;  
 
-b.	Getting distinct count 
-Eg.
-Query to select count of distinct fields -
-SELECT count(DISTINCT field) FROM tbl
-Optimized query to leverage multiple reducers.
-SELECT  count(1) FROM (SELECT DISTINCT field FROM tbl) t
+##### b.	Getting distinct count   
+Eg.  
+Query to select count of distinct fields -  
+SELECT count(DISTINCT field) FROM tbl  
+Optimized query to leverage multiple reducers.  
+SELECT  count(1) FROM (SELECT DISTINCT field FROM tbl) t  
 
-c.	Put your predicate on JOIN instead of WHERE clause
-This is to utilize predicate push down.
-Eg.
-Normal query –
-select emp.id, sales.b from emp left join sales on (emp.id = sales.emp_id) where day_id between '2014-03-01' and '2014-05-31';
-Optimized query –
-select emp.id, sales.b from emp left join sales on (emp.id = salse.emp_id and salse.day_id between '2014-03-01' and '2014-05-31');
+##### c.	Put your predicate on JOIN instead of WHERE clause  
+This is to utilize predicate push down.  
+Eg.  
+Normal query –  
+select emp.id, sales.b from emp left join sales on (emp.id = sales.emp_id) where day_id between '2014-03-01' and '2014-05-31';  
+Optimized query –  
+select emp.id, sales.b from emp left join sales on (emp.id = salse.emp_id and salse.day_id between '2014-03-01' and '2014-05-31');  
 
-d.	Explicitly mention map side join 
-This is done automatically for the latest versions of hive. However, we can do this by mentioning all the small tables which need to be present in memory and used for map side join by using /*+MAPJOIN(table1), MAPJOIN(table2)…*/ syntax.
+##### d.	Explicitly mention map side join   
+This is done automatically for the latest versions of hive. However, we can do this by mentioning all the small tables which need to be present in memory and used for map side join by using /*+MAPJOIN(table1), MAPJOIN(table2)…*/ syntax.  
 
 
