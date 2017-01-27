@@ -142,4 +142,46 @@ Table bucketing will apply the data distribution logic based on the given distri
 Hive configuration of using bucket joins –  
 hive.optimize.bucketmapjoin  
 Ref: - https://cwiki.apache.org/confluence/display/Hive/LanguageManual+DDL+BucketedTables  
-http://hadooptutorial.info/bucketing-in-hive/  
+http://hadooptutorial.info/bucketing-in-hive/   
+
+#### 9) De-normalization  
+As per the standard data warehouse practice, we need to merge the smaller tables into larger ones when they land on to the Hadoop file system. This could be done by analyzing if the tables are mostly joined together and used in conjunction with each other. This is purely applied to the business requirement identification.  
+Ref: - http://www.ibm.com/developerworks/library/bd-hivewarehouse/  
+http://searchdatamanagement.techtarget.com/definition/denormalization  
+http://www.jamesserra.com/archive/2011/10/denormalizing-dimension-tables/  
+
+#### 10) Use of data compression  
+Map/reduce output data can be compressed and used for shuffling to reduce the data load over network. However, this approach increases cpu core consumption.  
+Hive configuration for using compression –  
+hive.exec.compress.intermediate  
+hive.intermediate.compression.codec  
+hive.intermediate.compression.type  
+
+Ref: - http://hadooptutorial.info/enable-compression-in-hive/  
+http://spryinc.com/blog/compression-hive  
+
+#### 11) Parallel execution  
+This is turned on by default. Increasing the number of mappers with the available memory to each mapper helps parallelizing the execution. However, this will split the files into very small parts and final result consolidation will get affected.   
+
+Hive + Yarn configuration parameter for using parallelism –  
+hive.exec.parallel  
+mapreduce.job.maps  
+mapreduce.map.memory.mb  
+mapreduce.map.cpu.vcores  
+mapreduce.job.reduces  
+mapreduce.reduce.memory.mb  
+mapreduce.reduce.cpu.vcores  
+mapreduce.input.fileinputformat.split.maxsize  
+hive.merge.mapfiles  
+tez.grouping.min-size  
+tez.grouping.max-size  
+
+JVM related optimization parameters  
+mapred.child.java.opts  
+
+Ref: - https://cwiki.apache.org/confluence/display/TEZ/How+initial+task+parallelism+works  
+https://www.mapr.com/blog/best-practices-yarn-resource-management  
+http://ppanyukov.github.io/2015/07/13/hadoop-configure-memory-and-cpu-for-hive.html  
+
+
+
