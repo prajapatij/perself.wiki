@@ -30,23 +30,23 @@ Followings are some of the techniques described in context of Hive.
 ##### a.	Using windowing functions over JOIN  
 Eg. 
 Table DDL –  
-`CREATE TABLE clicks (timestamp date, sessionID string, url string, source_ip string)   `
+`CREATE TABLE clicks (timestamp date, sessionID string, url string, source_ip string)   
 
 Query to find latest url for each sessionID –  
-`SELECT clicks.* FROM  clicks  `
-`inner join  `
- `(select sessionID, max(timestamp) as max_ts from clicks group by sessionID) latest   `
-`on  clicks.sessionID = latest.sessionID and clicks.timestamp = latest.max_ts;  `
+SELECT clicks.* FROM  clicks  
+inner join  
+(select sessionID, max(timestamp) as max_ts from clicks group by sessionID) latest   
+on  clicks.sessionID = latest.sessionID and clicks.timestamp = latest.max_ts;   
   
 Optimized query to find latest url for each sessionID –  
-`SELECT * FROM (SELECT *, RANK() over (partition by sessionID, order by timestamp desc) as rank FROM clicks) ranked_clicks WHERE ranked_clicks.rank=1;  `
+SELECT * FROM (SELECT *, RANK() over (partition by sessionID, order by timestamp desc) as rank FROM clicks) ranked_clicks WHERE ranked_clicks.rank=1;  
 
 ##### b.	Getting distinct count   
 Eg.  
 Query to select count of distinct fields -  
-`SELECT count(DISTINCT field) FROM tbl  `
+SELECT count(DISTINCT field) FROM tbl  
 Optimized query to leverage multiple reducers.  
-`SELECT  count(1) FROM (SELECT DISTINCT field FROM tbl) t  `
+SELECT  count(1) FROM (SELECT DISTINCT field FROM tbl) t  
 
 ##### c.	Put your predicate on JOIN instead of WHERE clause  
 This is to utilize predicate push down.  
