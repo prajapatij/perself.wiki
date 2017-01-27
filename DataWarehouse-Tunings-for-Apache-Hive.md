@@ -137,3 +137,9 @@ Consider Dynamic Vs Static Partitions
 
 Ref: - http://blog.cloudera.com/blog/2014/08/improving-query-performance-using-partitioning-in-apache-hive/  
 
+#### 8) Table bucketing  
+Table bucketing will apply the data distribution logic based on the given distribution column values into given number of buckets. This will ensure that the data is distributed evenly across the nodes in cluster. This will help in resolving the skewed storage. This improves the join performance while joining on bucketed columns by co-locating the file storage on similar buckets.  
+Hive configuration of using bucket joins –  
+hive.optimize.bucketmapjoin  
+Ref: - https://cwiki.apache.org/confluence/display/Hive/LanguageManual+DDL+BucketedTables  
+http://hadooptutorial.info/bucketing-in-hive/  
