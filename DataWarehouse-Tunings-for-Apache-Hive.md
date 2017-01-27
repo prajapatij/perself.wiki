@@ -57,6 +57,27 @@ Optimized query –
 select emp.id, sales.b from emp left join sales on (emp.id = salse.emp_id and salse.day_id between '2014-03-01' and '2014-05-31');  
 
 ##### d.	Explicitly mention map side join   
-This is done automatically for the latest versions of hive. However, we can do this by mentioning all the small tables which need to be present in memory and used for map side join by using /*+MAPJOIN(table1), MAPJOIN(table2)…*/ syntax.  
+This is done automatically for the latest versions of hive. However, we can do this by mentioning all the small tables which need to be present in memory and used for map side join by using /*+MAPJOIN(table1), MAPJOIN(table2)…*/ syntax.   
 
+#### 2) Reduce the size of the data to be processed  
+##### a.	Reduce the size of the data by selecting specific columns  
+Eg.   
+Normal query –  
+Select * from table1 ~yields 10 MB  
+Optimized query –  
+Select col1 from table1 ~yields 1 MB  
+
+##### b.	Make use of subset of the table as in point a) while using them for combined selection  
+Eg.  
+Normal query –  
+Select t1.c1, t2.c2 from t1, t2  
+Optimized query –  
+Select t1.c1, t2.c2 from (select c1 from t1) t1, (select c2 from t2) t2  
+
+##### c.	Use explicit JOIN syntax along with point b)   
+Eg.  
+Normal query –  
+Select t1.c1, t2.c2 from (select c1, c3 from t1) t1, (select c2, c3 from t2) t2 where t1.c3 = t2.c3  
+Optimized query –  
+Select t1.c1, t2.c2 from (select c1, c3 from t1) t1 inner join (select c2, c3 from t2) t2 on t1.c3 = t2.c3  
 
