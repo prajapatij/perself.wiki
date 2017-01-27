@@ -95,7 +95,30 @@ A standard query execution system processes one row at a time. While vectorized 
 Hive configuration parameter to enable vectorized exection is ‘hive.vectorized.execution.enabled’.  
 
 Go through the link in reference for in-depth usage.  
-Ref: - https://cwiki.apache.org/confluence/display/Hive/Vectorized+Query+Execution  
+Ref: - https://cwiki.apache.org/confluence/display/Hive/Vectorized+Query+Execution   
+
+#### 5) Cost based optimization  
+CBO in latest hive versions performs optimization based on query cost.   
+This includes following major optimizations  
+a.	Ordering of the joins ie. keep larger tables at the right side of the joins  
+b.	Type of join to perform ie. Common join, multiway join, map-side join, bucket map join, skew join  
+c.	Degree of parallelism ie. Number of reducers to be used  
+d.	Map side join  
+Hive configuration parameters –  
+ hive.cbo.enable=true;  
+ hive.compute.query.using.stats=true;  
+ hive.stats.fetch.column.stats=true;  
+ hive.stats.fetch.partition.stats=true;  
+
+Pre-compute the statistics for execution with following sqls(this is time consuming) –   
+	analyze table tweets compute statistics;  
+	analyze table tweets compute statistics for columns sender, topic;  
+	analyze table tweets compute statistics for columns;  
+  
+Ref: - https://cwiki.apache.org/confluence/display/Hive/Cost-based+optimization+in+Hive  
+http://hortonworks.com/blog/hive-0-14-cost-based-optimizer-cbo-technical-overview/  
+https://cwiki.apache.org/confluence/display/Hive/MapJoinOptimization  
+
 
 
 
