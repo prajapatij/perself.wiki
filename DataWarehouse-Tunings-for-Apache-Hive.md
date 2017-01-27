@@ -129,3 +129,11 @@ Ref: - https://cwiki.apache.org/confluence/display/Hive/LanguageManual+ORC
 http://hortonworks.com/blog/orcfile-in-hdp-2-better-compression-better-performance/  
 
 Also, there is a scope of improvement when the data is stored for intermediate processing. It would be better to use efficient serialization mechanism (eg. Avro) for such temporary storage.  
+
+#### 7) Table partitioning  
+Table partitioning is very helpful for query performance as well as any load operations.  Partitioning will split the table horizontally based on the values inside partitioned columns. Whenever a table is increasing in size consider partitioning it. Also, make use of partitioned columns for where conditions and sampling of specific valued data on partitioned column.  
+Use create table, alter table ddl syntax for specifying table specific partitions.  
+Consider Dynamic Vs Static Partitions  
+
+Ref: - http://blog.cloudera.com/blog/2014/08/improving-query-performance-using-partitioning-in-apache-hive/  
+
