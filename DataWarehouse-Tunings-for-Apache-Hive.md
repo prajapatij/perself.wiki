@@ -183,5 +183,61 @@ Ref: - https://cwiki.apache.org/confluence/display/TEZ/How+initial+task+parallel
 https://www.mapr.com/blog/best-practices-yarn-resource-management  
 http://ppanyukov.github.io/2015/07/13/hadoop-configure-memory-and-cpu-for-hive.html  
 
+#### 12) Using ordered data  
+Ordering the data is one of the important task of data processing to achieve correct results. However, it is a costly operation because there is a less opportunity to make it run in parallel. Take a look at the reference link to understand details of processing order by clause in hive.  
+
+While data is being transformed and migrated over the warehouse there is an opportunity for sorting them based on the most commonly used sorted columns. If this is done at the time of migration then based on this knowledge we can remove the ordering from the sub sequent processing.   
+If the data does not require total ordering then avoid doing it. Local data set ordering can be done using distribute by and sort by.  
+
+Ref: - https://cwiki.apache.org/confluence/display/Hive/LanguageManual+SortBy  
+http://www.tutorialspoint.com/map_reduce/map_reduce_algorithm.htm  
+https://cwiki.apache.org/confluence/display/Hive/LanguageManual+SortBy  
+
+#### 13) Authorization and privileges  
+The execution engine needs to have access to all the required resources at all the time of execution. Followings are some of the points needs to be reviewed for identification of resources provided for processing –  
+a.	Job execution queue  
+b.	Access to job logs  
+c.	Table / File level privileges   
+d.	Temporary storage limit  
+
+#### 14) Input data format selection  
+Hive uses CombinedHiveInputFormat as default input format for the job data. This helps in optimizing the number of small splits and improving the input data chunk to the map tasks. This might affect the number of mappers spawned for the job. In Tez, default input format is InputFormat so that it can get as many mappers as input splits.   
+
+Hive configuration parameters for input data format –  
+mapred.max.split.size  
+mapred.min.split.size  
+mapreduce.input.fileinputformat.split.maxsize  
+mapreduce.input.fileinputformat.split.minsize  
+hive.input.format  
+
+Ref: - http://www.hadooptpoint.com/hadoop-hive-input-format-selection/  
+https://cwiki.apache.org/confluence/display/Hive/Hadoop-compatible+Input-Output+Format+for+Hive  
+https://cwiki.apache.org/confluence/display/Hive/SerDe  
+
+
+#### 15) UDF usage  
+Hive UDFs, UDAFs and UDTFs are mostly used in the processing of the data as they are very powerful constructs. Also, there are number of custom UDFs used to achieve desired result. While using any of these UDFs, make sure to debug them for all the types on input it takes. Validate individual UDFs for its performance.   
+Verify the usage of the too many UDFs. Verify usage of unnecessary UDFs.   
+For example,   
+-	Unnecessary use of explode functionality  
+-	UDFs nesting  
+-	Multiple UDFS vs conjugated UDF  
+
+### References  
+
+Details on Jobs & Stages - https://github.com/GoogleCloudPlatform/appengine-mapreduce/wiki/1.2-Jobs-and-Stages  
+Data Algorithm Book - https://www.safaribooksonline.com/library/view/data-algorithms/9781491906170/ch01.html  
+Map Join Optimizations - https://cwiki.apache.org/confluence/display/Hive/LanguageManual+JoinOptimization  
+https://cwiki.apache.org/confluence/display/Hive/MapJoinOptimization  
+Tips by David Streever –
+https://streever.atlassian.net/wiki/display/HADOOP/Hive+Performance+Tips  
+Hive windowing / analytics functions –  
+https://cwiki.apache.org/confluence/display/Hive/LanguageManual+WindowingAndAnalytics  
+https://thinkbiganalytics.com/sql-window-functions-in-hive/  
+ 
+
+
+
+
 
 
