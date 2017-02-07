@@ -1,6 +1,12 @@
 ### Creational -   
 None
 ### Structural -   
-Cake, Dynamic Scope, Utility belt, Reactive Abstractions, Pimp my library, Duck typing done right, Memorization
+1.  Cake
+2. Dynamic Scope 
+3. Utility belt 
+4. Reactive Abstractions
+5. Pimp my library
+6. Duck typing done right
+7. Memorization
 ### Behavioral -   
-Loan
+1. Loan
