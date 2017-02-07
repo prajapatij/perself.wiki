@@ -12,6 +12,7 @@ None
 ### Behavioral    
 1. Loan  
 
+Detailed explanation 
 ***
 
 #### Cake  
