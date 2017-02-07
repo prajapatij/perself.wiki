@@ -1,6 +1,6 @@
-### Creational -   
+### Creational    
 None
-### Structural -   
+### Structural    
 1.  Cake
 2. Dynamic Scope 
 3. Utility belt 
@@ -8,5 +8,5 @@ None
 5. Pimp my library
 6. Duck typing done right
 7. Memorization
-### Behavioral -   
+### Behavioral    
 1. Loan
