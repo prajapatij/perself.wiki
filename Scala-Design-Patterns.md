@@ -18,11 +18,20 @@ None
 Inheritance breaks encapsulation so try using object composition over class inheritance.   
 Using self types (e.g. self: MyClass => ) for not directly inheriting interface behaviors ( / traits).  
 
-`trait A{}  `
-`trait B{  `
-  `self: A => // this: A <- also works  `
-`}   `
-`trait C{  `
-  `self: B =>  `
-`}  `
+`trait A{}  `  
+
+`trait B{  `  
+
+  `self: A => // this: A <- also works  `  
+
+`}   `  
+
+`trait C{  `  
+
+  `self: B =>  `  
+
+`}  `  
+
+`(new A with B with C)`  
+
 
