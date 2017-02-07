@@ -12,8 +12,9 @@ None
 ### Behavioral    
 1. Loan  
 
-Detailed explanation 
+
 ***
+Detailed explanation 
 
 #### Cake  
 Inheritance breaks encapsulation so try using object composition over class inheritance.   
