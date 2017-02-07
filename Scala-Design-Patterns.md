@@ -1,7 +1,7 @@
 ### Creational    
 None
 ### Structural    
-1.  Cake
+1. Cake
 2. Dynamic Scope 
 3. Utility belt 
 4. Reactive Abstractions
@@ -11,3 +11,16 @@ None
 
 ### Behavioral    
 1. Loan  
+
+##### Cake  
+Inheritance breaks encapsulation so try using object composition over class inheritance.   
+Using self types (e.g. self: MyClass => ) for not directly inheriting interface behaviors ( / traits).  
+`
+trait A{}   
+trait B{  
+  self: A => // this: A <- also works
+} 
+trait C{
+  self: B =>
+}
+`
