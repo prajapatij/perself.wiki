@@ -8,5 +8,6 @@ None
 5. Pimp my library
 6. Duck typing done right
 7. Memorization    
+
 ### Behavioral    
-1. Loan
+1. Loan  
