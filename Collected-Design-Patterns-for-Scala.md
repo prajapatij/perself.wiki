@@ -75,6 +75,27 @@ class DynamicVariable[A]
 }
 ```  
 
+#### UTILITY BELT  
+Lightweight crosscutting resource sharing. Define traits pertaining to specific functionality, create functionality at runtime and use them using implicit (dynamic scopping).  
+```  
+trait A { def a }  
+trait B { def b }  
+trait C { def c }  
+
+def callA()(implicit x: A) { x.a }  
+def callAB()(implicit x: B with A) { x.a; x.b }  
+def callABC()(implicit x: C with B with A) { x.a; x.b; x.c }  
+ 
+implicit val x = new C with B with A {  
+  override def a = print (“a”)  
+  override def b = print (“b”)  
+  override def c = print (“c”)  
+}  
+
+callA()  
+callAB()  
+callABC()  
+```  
 
 
 
