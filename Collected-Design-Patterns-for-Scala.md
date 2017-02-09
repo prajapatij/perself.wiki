@@ -47,13 +47,19 @@ Implement using inner class method
 `x.aa = "ABC"`  
 `xb.printB // <- this has access to the updated state of A`   
 
-Implicit parameter
+Implicit parameter    
 ` case class A(var a: Int)  
+
   def callAB()(implicit a: A) { print (a.a) }  
+
   implicit var objA = A(1000)  
+
   callAB()  
+
   objA.a = 9999  
+
   callAB()  
+
 `  
 
 
