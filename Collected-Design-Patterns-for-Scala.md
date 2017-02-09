@@ -47,20 +47,33 @@ Implement using inner class method
 `x.aa = "ABC"`  
 `xb.printB // <- this has access to the updated state of A`   
 
-Implicit parameter    
-` case class A(var a: Int)  
+##### Implicit parameter
+```
+case class A(var a: Int)  
+def callAB()(implicit a: A) { print (a.a) }  
+implicit var objA = A(1000)  
+callAB()  
+objA.a = 9999  
+callAB()
+```  
 
-  def callAB()(implicit a: A) { print (a.a) }  
-
-  implicit var objA = A(1000)  
-
-  callAB()  
-
-  objA.a = 9999  
-
-  callAB()  
-
-`  
+##### ThreadLocal method  
+```
+class DynamicVariable[A]
+{
+    private val tl = new ThreadLocal
+    def get : A = tl.get().asInstanceOf[A]
+    def withValue[B](x : A)(f : => B) : B = {
+        val old = get
+        try {
+            tl.set(x)
+            f
+        } finally {
+            tl.set(old)
+        }
+    }
+}
+```  
 
 
 
