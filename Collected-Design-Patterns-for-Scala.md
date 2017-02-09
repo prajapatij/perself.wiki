@@ -34,16 +34,16 @@ Using self types (e.g. self: MyClass => ) for not directly inheriting interface 
 Dynamic scoping makes variables available based on the nesting of function calls at runtime.  
 Implement using inner class method   
 `case class A(val a: String) {`
-`  var aa: String = _  ``
-`  def printA = print ( “A.a = “ + a)`
+`  var aa: String = _  `
+`  def printA = print ( "A.a = " + a)`
 `  class B(val b: String) {`
-`    def printB = { printA; print (“B.b =” + b) }`
+`    def printB = { printA; print ("B.b =" + b) }`
 `  }`
 `}`
 `…`
-`val x = A(“A)`
-`val xb = new x.B(“B)`
+`val x = A("A")`
+`val xb = new x.B("B")`
 `xb.printB`
-`x.aa = “ABC”`
+`x.aa = "ABC"`
 `xb.printB // <- this has access to the updated state of A`
 
