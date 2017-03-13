@@ -1,6 +1,6 @@
 ### Data Structures
  It is a particular way of organizing data in a computer so that it can be used efficiently. In programming languages like Java / Scala they are mostly categorized and packaged collections APIs.  
- ##### Common Data Structures  
+#### Common Data Structures  
  1. Array  
  2. List  
  3. Set  
@@ -42,7 +42,7 @@ HashMap.empty[Int, String]
 Code displayed above uses mixture of mutable and immutable collections. In order to make them work we need to choose the correct package i.e. ` scala.collection.mutable or scala.collection.immutable `  
 
 Example of featured operations with reference to above data structure operations.  
-
+*Traverseability*
 ```
 Array(1,2,3).foreach( entry => println(entry) )
 Map(1->'a', 2->'b', 3->'c').foreach( entry => println (entry) )
@@ -52,7 +52,8 @@ for(entry <- List(1,2,3) if(entry > 1); if(entry > 2)) println(entry)
 for(entry <- Map(1->'a', 2->'b', 3->'c')) yield entry._1 // return list of things from for loop
 
 ```
-
+  
+*Searchability*
 ```
 Array(1,2,3).filter {_ > 2}.find {_ > 2}
 Map(1->'a', 2->'b', 3->'c').filter {_._1 > 2}.find {_._1 > 2}
@@ -61,7 +62,7 @@ Map(1->'a', 2->'b').max
 Map(1->'b', 2->'a').maxBy(_._2)
 List(1,1,2,2,3,3).distinct
 ```
-
+*Modifiability (INSERT, DELETE, UPDATE)*
 ```
 1::List(2,3)
 (ListBuffer.empty[Int]) += 1
@@ -76,7 +77,7 @@ ListBuffer(1,2,3,4).remove(0, 3)
 List(1,2,3).drop(1)
 List(1,2,3).dropWhile( _ == 1) //stops at first false
 ```
-
+*Sortability*
 ```
 List(3,2,1).sorted
 List(3,1,2).sortWith(_ > _)
@@ -84,6 +85,7 @@ List(2,3,1).sorted(Ordering.Int.reverse)
 List("3a", "2b", "1c").sortBy( (x:String)=>(x.charAt(0), x.charAt(1)) )
 ```
 
+*Mergingability*
 ```
 Map(1->'a', 2->'b', 3->'c').map {_._2}
 Map(1->'a', 2->'b').zip( Map(3->'c') )
