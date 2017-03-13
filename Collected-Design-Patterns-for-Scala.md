@@ -12,11 +12,6 @@ None
 ### Behavioral    
 1. Loan  
 
-***  
-### Additional Resources for further study  
-Excellent and Highly recommended thesis for Scala developers from the world of Java Design Patterns.  
-[Paper: SCALA & DESIGN PATTERNS (EXPLORING LANGUAGE EXPRESSIVITY)](Excellent and Highly recommended thesis for Scala developers from the world of Java Design Patterns.  https://www.scala-lang.org/old/sites/default/files/FrederikThesis.pdf)
-
 ***
 Detailed explanation 
 
@@ -264,3 +259,10 @@ def withResource[T] (f: Resource => T): T = {
 …
 withResource(r => useResource (r)) // even better
 ```  
+  
+  
+***  
+### Additional Resources for further study  
+Excellent and Highly recommended thesis for Scala developers from the world of Java Design Patterns.  
+[Paper: SCALA & DESIGN PATTERNS (EXPLORING LANGUAGE EXPRESSIVITY)](https://www.scala-lang.org/old/sites/default/files/FrederikThesis.pdf)
+***
