@@ -21,7 +21,7 @@ Selection of any of the above data structures always depends on one or more of t
 
 ---  
 #### References
-[Scala Lang Collections Tutorial](http://docs.scala-lang.org/overviews/collections/introduction)
+[Scala Lang Collections Tutorial](http://docs.scala-lang.org/overviews/collections/introduction)  
 [Twitter Scala School](https://twitter.github.io/scala_school/collections.html)
 ***
 #### Scala
