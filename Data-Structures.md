@@ -23,6 +23,7 @@ Selection of any of the above data structures always depends on one or more of t
 #### References
 [Scala Lang Collections Tutorial](http://docs.scala-lang.org/overviews/collections/introduction)  
 [Twitter Scala School](https://twitter.github.io/scala_school/collections.html)
+[Data Structures for Machine Learning](https://www.kdnuggets.com/2018/01/data-structures-related-machine-learning-algorithms.html)
 ***
 #### Scala
 Below are some of the collection classes initialized with reference to above data structures.  
