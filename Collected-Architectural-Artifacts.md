@@ -1,0 +1,1 @@
+Gist From [Design It! From Programmer to Software Architect](https://pragprog.com/book/mkdsa/design-it) by Michael Keeling. - <script src="https://gist.github.com/slashdotdash/a6a8e47dc9a8c7b8319d52b8aeedae95.js"></script>
